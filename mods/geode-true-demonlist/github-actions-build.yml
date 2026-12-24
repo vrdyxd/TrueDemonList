@@ -1,0 +1,44 @@
+# Copy this file to .github/workflows/build-geode.yml in your repository
+# to automatically compile .geode binaries for BOTH GD 2.2081 (Geode v5.11.2)
+# and GD 2.2091 (Geode v6.0.0) on Windows and Android64!
+name: Build True DemonList Geode Mod (2.2081 & 2.2091)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'mods/geode-true-demonlist/**'
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - gd: "2.2081"
+            sdk: "v5.11.2"
+            manifest: "mod.2.2081.json"
+            platform: "win"
+          - gd: "2.2081"
+            sdk: "v5.11.2"
+            manifest: "mod.2.2081.json"
+            platform: "android64"
+          - gd: "2.2091"
+            sdk: "v6.0.0"
+            manifest: "mod.2.2091.json"
+            platform: "win"
+          - gd: "2.2091"
+            sdk: "v6.0.0"
+            manifest: "mod.2.2091.json"
+            platform: "android64"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select manifest for GD ${{ matrix.gd }}
+        run: cp mods/geode-true-demonlist/${{ matrix.manifest }} mods/geode-true-demonlist/mod.json
+      - name: Build Geode mod
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          working-directory: mods/geode-true-demonlist
+          sdk: ${{ matrix.sdk }}
+          platform: ${{ matrix.platform }}

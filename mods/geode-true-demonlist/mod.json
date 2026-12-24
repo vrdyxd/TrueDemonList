@@ -1,0 +1,47 @@
+{
+    "geode": "6.0.0",
+    "gd": {
+        "win": "2.2091",
+        "android": "2.2091",
+        "mac": "2.2091",
+        "ios": "2.2091"
+    },
+    "id": "true.demonlist",
+    "name": "True DemonList",
+    "version": "v2.1.0",
+    "developer": "True DemonList Team",
+    "description": "In-game ranked True DemonList browser with search (All/Main/Extended/Advanced/Unbounded), rank & List % badge under Mana Orbs, info popup, and website link.",
+    "tags": ["online", "interface", "utility"],
+    "settings": {
+        "api-base-url": {
+            "type": "string",
+            "name": "List Website URL",
+            "description": "Root URL of your True DemonList website (e.g. https://your-list.example). Do not add /api/v1.",
+            "default": "https://your-list.example"
+        },
+        "list-label": {
+            "type": "string",
+            "name": "List Badge Name",
+            "description": "Short label displayed under orbs and in the browser popup.",
+            "default": "TDL"
+        },
+        "show-points": {
+            "type": "bool",
+            "name": "Show 100% Points",
+            "description": "Display 100% completion score next to the level rank under orbs.",
+            "default": true
+        },
+        "show-list-percent": {
+            "type": "bool",
+            "name": "Show List % Requirement",
+            "description": "Display List % requirement and partial score for ranks #1-#300.",
+            "default": true
+        },
+        "enable-cache": {
+            "type": "bool",
+            "name": "Cache Lookups in Memory",
+            "description": "Keep level lookups cached during the session to minimize HTTP requests.",
+            "default": true
+        }
+    }
+}

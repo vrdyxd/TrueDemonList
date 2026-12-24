@@ -1,0 +1,21 @@
+{
+  "name": "True DemonList",
+  "short_name": "True DemonList",
+  "description": "Competitive Geometry Dash ranking platform for verified records, stats, clans, and custom lists.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b0f1a",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "config/assets/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "config/assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

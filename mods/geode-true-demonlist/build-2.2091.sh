@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")"
+cp mod.2.2091.json mod.json
+echo "Building True DemonList Geode mod v2.1.0 for GD 2.2091 (Geode v6.0.0)..."
+geode build --platform win
