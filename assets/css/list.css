@@ -1,0 +1,874 @@
+/* ==========================================================================
+   True DemonList — Sticky Filter Bar, View Modes & Hover-Animated Banners
+   ========================================================================== */
+
+/* ── Sticky Search & Controls Toolbar ──────────────────────────────────── */
+.dll-toolbar-wrap {
+    position: sticky;
+    top: calc(var(--header-height) + 10px);
+    z-index: 30;
+    margin-bottom: 20px;
+}
+
+body.is-embed .dll-toolbar-wrap {
+    top: 10px;
+}
+
+.dll-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border-radius: var(--radius-lg);
+    background: var(--header-bg-glass);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-md);
+}
+
+.dll-search-box {
+    position: relative;
+    flex: 1 1 250px;
+    min-width: 200px;
+}
+
+.dll-search-box .dll-search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    opacity: 0.65;
+}
+
+.dll-search-box .dll-input {
+    padding-left: 36px;
+}
+
+.dll-go-rank {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: 0 0 auto;
+}
+
+.dll-go-rank .dll-input {
+    width: 92px;
+    text-align: center;
+    font-weight: 600;
+}
+
+.dll-toolbar-select {
+    width: auto;
+    min-width: 130px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.dll-filter-toggle {
+    position: relative;
+}
+
+.dll-filter-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-size: 0.72rem;
+    font-weight: 800;
+}
+
+/* ── Expandable Filters Panel ──────────────────────────────────────────── */
+.dll-filters-panel {
+    display: none;
+    margin-top: 10px;
+    padding: 18px;
+    border-radius: var(--radius-lg);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-lg);
+}
+
+.dll-filters-panel.is-open {
+    display: block;
+}
+
+.dll-filters-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 900px) {
+    .dll-filters-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .dll-filters-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dll-filter-field label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+}
+
+.dll-range-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.dll-tags-filter-wrap {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--card-border);
+    display: grid;
+    gap: 10px;
+}
+
+.dll-tag-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.dll-tag-group-title {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    min-width: 82px;
+}
+
+.dll-tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--card-border);
+    background: var(--input-bg);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.dll-tag-chip:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent);
+}
+
+.dll-tag-chip.is-selected {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    border-color: transparent;
+}
+
+.dll-tag-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.dll-filters-footer {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--card-border);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.dll-checkbox-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--card-border);
+    background: var(--input-bg);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dll-list-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+/* ── Level Cards Container ─────────────────────────────────────────────── */
+.dll-levels-container {
+    display: grid;
+    gap: 14px;
+}
+
+/* ==========================================================================
+   VIEW MODE 1: LIST (Rich cards with Title-Area Banner + Hover Animation)
+   ========================================================================== */
+.dll-levels-container[data-view="list"] {
+    grid-template-columns: 1fr;
+}
+
+.dll-level-card {
+    position: relative;
+    display: grid;
+    grid-template-columns: 224px minmax(0, 1fr);
+    min-height: 132px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: var(--card-bg-glass);
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.dll-level-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--card-hover-border);
+    box-shadow: var(--shadow-md);
+}
+
+/* Thumbnail Column */
+.dll-level-thumb {
+    position: relative;
+    display: block;
+    background: var(--bg-elevated);
+    overflow: hidden;
+}
+
+.dll-level-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 420ms var(--ease-smooth);
+}
+
+.dll-level-card:hover .dll-level-thumb img {
+    transform: scale(1.06);
+}
+
+.dll-level-thumb-play {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.28);
+    color: #ffffff;
+    font-size: 1.5rem;
+    opacity: 0;
+    transition: opacity var(--transition-fast);
+}
+
+.dll-level-thumb:hover .dll-level-thumb-play {
+    opacity: 1;
+}
+
+.dll-rank-pill {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 3;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    background: rgba(11, 15, 26, 0.86);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 0.86rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+.dll-rank-pill.is-top1 {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: #111827;
+    border-color: transparent;
+    box-shadow: 0 0 18px rgba(245, 158, 11, 0.45);
+}
+
+.dll-rank-pill.is-top2 {
+    background: linear-gradient(135deg, #94a3b8, #e2e8f0);
+    color: #0f172a;
+    border-color: transparent;
+}
+
+.dll-rank-pill.is-top3 {
+    background: linear-gradient(135deg, #b45309, #ea580c);
+    color: #ffffff;
+    border-color: transparent;
+}
+
+/* Main Body + Title-Area Background Banner */
+.dll-level-body {
+    position: relative;
+    overflow: hidden;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.dll-level-banner {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.dll-banner-still,
+.dll-banner-animated {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--banner-pos, center);
+    transition: opacity 320ms ease, transform 560ms var(--ease-smooth);
+    will-change: opacity, transform;
+}
+
+.dll-banner-still {
+    opacity: 0.44;
+    transform: scale(1);
+}
+
+.dll-banner-animated {
+    opacity: 0;
+    transform: scale(1);
+}
+
+.dll-banner-animated.is-standalone-video {
+    opacity: 0.44;
+}
+
+/* Hover / Focus Reveal: Static stays gently zoomed; Animated cross-fades & plays */
+.dll-level-card:hover .dll-banner-still,
+.dll-level-card:focus-within .dll-banner-still {
+    opacity: 0.56;
+    transform: scale(1.045);
+}
+
+.dll-level-card.has-animated-banner:hover .dll-banner-still,
+.dll-level-card.has-animated-banner:focus-within .dll-banner-still,
+.dll-level-card.is-banner-playing .dll-banner-still {
+    opacity: 0;
+}
+
+.dll-level-card.has-animated-banner:hover .dll-banner-animated,
+.dll-level-card.has-animated-banner:focus-within .dll-banner-animated,
+.dll-level-card.is-banner-playing .dll-banner-animated {
+    opacity: 0.72;
+    transform: scale(1.045);
+}
+
+/* Adaptive Scrim guarantees sharp text contrast over any banner in every theme */
+.dll-banner-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        90deg,
+        var(--card-bg) 0%,
+        color-mix(in srgb, var(--card-bg) 78%, transparent) 38%,
+        color-mix(in srgb, var(--card-bg) 42%, transparent) 78%,
+        color-mix(in srgb, var(--card-bg) 82%, transparent) 100%
+    );
+}
+
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+    .dll-banner-scrim {
+        background: linear-gradient(90deg, var(--card-bg) 0%, transparent 100%);
+        opacity: 0.75;
+    }
+}
+
+.dll-banner-badge {
+    position: absolute;
+    right: 12px;
+    bottom: 8px;
+    z-index: 2;
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    background: rgba(11, 15, 26, 0.72);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    pointer-events: none;
+    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.dll-level-card:hover .dll-banner-badge,
+.dll-level-card.is-banner-playing .dll-banner-badge {
+    background: var(--accent);
+    color: var(--accent-contrast);
+    border-color: transparent;
+}
+
+.dll-level-main {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+    display: grid;
+    gap: 5px;
+}
+
+.dll-level-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px;
+}
+
+.dll-inline-rank {
+    display: none;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.dll-level-title {
+    margin: 0;
+    font-size: 1.24rem;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text);
+}
+
+.dll-level-title a {
+    color: inherit;
+}
+
+.dll-level-title a:hover {
+    color: var(--accent);
+}
+
+.dll-level-sub {
+    font-size: 0.87rem;
+    color: var(--text-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
+
+.dll-level-sub a {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.dll-level-sub a:hover {
+    color: var(--accent);
+}
+
+.dll-level-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 4px;
+}
+
+.dll-level-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--card-bg-glass);
+    border: 1px solid var(--card-border);
+    color: var(--text);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.dll-level-aside {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    text-align: right;
+}
+
+.dll-score-main {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.dll-enjoy-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--text);
+    font-size: 0.76rem;
+    font-weight: 700;
+    border: 1px solid var(--card-border);
+}
+
+/* ── True DemonList Landing Home Page (Photo 4 Layout) ─────────────────── */
+.dll-landing-hero {
+    text-align: center;
+    padding: 46px 16px 34px;
+    max-width: 820px;
+    margin: 0 auto;
+}
+
+.dll-landing-title {
+    margin: 0 0 14px;
+    font-size: clamp(2rem, 4.4vw, 3.3rem);
+    line-height: 1.08;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--text);
+}
+
+.dll-landing-sub {
+    margin: 0 auto 24px;
+    max-width: 58ch;
+    font-size: 1.02rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+}
+
+.dll-landing-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.dll-landing-cta-main {
+    padding: 10px 22px;
+    font-weight: 800;
+}
+
+.dll-landing-stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+.dll-landing-stat-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: var(--radius-md);
+    background: var(--card-bg-glass);
+    border: 1px solid var(--card-border);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.dll-landing-stat-pill:hover {
+    transform: translateY(-2px);
+    border-color: var(--card-hover-border);
+    text-decoration: none;
+}
+
+.dll-landing-stat-pill span {
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+.dll-landing-features {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin: 18px 0 24px;
+}
+
+.dll-landing-feat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.dll-landing-feat:hover {
+    transform: translateY(-3px);
+    border-color: var(--card-hover-border);
+    text-decoration: none;
+}
+
+.dll-landing-feat-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+}
+
+.dll-landing-feat h3 {
+    margin: 4px 0 0;
+    font-size: 0.98rem;
+}
+
+.dll-landing-feat p {
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.45;
+}
+
+.dll-landing-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.dll-landing-feed,
+.dll-landing-staff {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.dll-landing-feed-row,
+.dll-landing-staff-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+}
+
+.dll-landing-staff-row {
+    justify-content: flex-start;
+}
+
+@media (max-width: 980px) {
+    .dll-landing-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dll-landing-bottom { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+    .dll-landing-features { grid-template-columns: 1fr; }
+}
+
+.dll-score-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+}
+
+.dll-fav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--card-border);
+    background: var(--card-bg-glass);
+    color: var(--text-muted);
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.dll-fav-btn:hover {
+    transform: scale(1.1);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.dll-fav-btn.is-active {
+    color: #f43f5e;
+    border-color: rgba(244, 63, 94, 0.55);
+    background: rgba(244, 63, 94, 0.14);
+}
+
+/* ==========================================================================
+   VIEW MODE 2: GRID 4x (Strictly NO images — only #rank & level name)
+   ========================================================================== */
+.dll-levels-container[data-view="grid"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+@media (max-width: 1080px) {
+    .dll-levels-container[data-view="grid"] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 740px) {
+    .dll-levels-container[data-view="grid"] {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 460px) {
+    .dll-levels-container[data-view="grid"] {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dll-levels-container[data-view="grid"] .dll-level-card {
+    grid-template-columns: 1fr;
+    min-height: 92px;
+}
+
+.dll-levels-container[data-view="grid"] .dll-level-thumb,
+.dll-levels-container[data-view="grid"] .dll-level-banner,
+.dll-levels-container[data-view="grid"] .dll-banner-badge,
+.dll-levels-container[data-view="grid"] .dll-level-sub,
+.dll-levels-container[data-view="grid"] .dll-level-tags,
+.dll-levels-container[data-view="grid"] .dll-score-sub,
+.dll-levels-container[data-view="grid"] .dll-level-aside {
+    display: none !important;
+}
+
+.dll-levels-container[data-view="grid"] .dll-level-body {
+    padding: 16px;
+    align-items: center;
+}
+
+.dll-levels-container[data-view="grid"] .dll-inline-rank {
+    display: inline-block;
+    font-size: 0.96rem;
+}
+
+.dll-levels-container[data-view="grid"] .dll-level-title {
+    font-size: 1.02rem;
+}
+
+/* ==========================================================================
+   VIEW MODE 3: COMPACT (Dense strips with subtle hover-animated banner)
+   ========================================================================== */
+.dll-levels-container[data-view="compact"] {
+    grid-template-columns: 1fr;
+    gap: 8px;
+}
+
+.dll-levels-container[data-view="compact"] .dll-level-card {
+    grid-template-columns: 1fr;
+    min-height: 60px;
+    border-radius: var(--radius-md);
+}
+
+.dll-levels-container[data-view="compact"] .dll-level-thumb,
+.dll-levels-container[data-view="compact"] .dll-level-tags,
+.dll-levels-container[data-view="compact"] .dll-score-sub {
+    display: none;
+}
+
+.dll-levels-container[data-view="compact"] .dll-level-body {
+    padding: 10px 16px;
+}
+
+.dll-levels-container[data-view="compact"] .dll-inline-rank {
+    display: inline-block;
+    min-width: 46px;
+}
+
+.dll-levels-container[data-view="compact"] .dll-level-main {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+}
+
+.dll-levels-container[data-view="compact"] .dll-level-title {
+    font-size: 1rem;
+}
+
+.dll-levels-container[data-view="compact"] .dll-level-aside {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Responsive List Card stacking on small phones */
+@media (max-width: 720px) {
+    .dll-levels-container[data-view="list"] .dll-level-card {
+        grid-template-columns: 1fr;
+    }
+    .dll-levels-container[data-view="list"] .dll-level-thumb {
+        aspect-ratio: 16 / 9;
+        max-height: 190px;
+    }
+    .dll-level-body {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .dll-level-aside {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+}
+
+/* ── Load More & Empty State ───────────────────────────────────────────── */
+.dll-load-more-wrap {
+    margin-top: 22px;
+    text-align: center;
+}
+
+.dll-empty-state {
+    text-align: center;
+    padding: 44px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dll-banner-still,
+    .dll-banner-animated,
+    .dll-level-thumb img {
+        transition: none !important;
+        transform: none !important;
+    }
+}

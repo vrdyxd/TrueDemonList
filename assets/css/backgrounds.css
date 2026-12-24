@@ -1,0 +1,133 @@
+/* ==========================================================================
+   True DemonList — Animated & Selectable Background Layers
+   Modes: none | particles | gradient-mesh | gd-grid | video | parallax-stars
+   ========================================================================== */
+
+.dll-bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    background-color: var(--bg);
+    transition: background-color var(--transition-med);
+}
+
+.dll-bg-canvas,
+.dll-bg-mesh,
+.dll-bg-grid,
+.dll-bg-video-wrap {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 420ms ease, visibility 420ms ease;
+}
+
+/* ── 1. Gradient Mesh (Zero-JS CSS Animated Blobs) ─────────────────────── */
+[data-bg="gradient-mesh"] .dll-bg-mesh {
+    opacity: 1;
+    visibility: visible;
+    background:
+        radial-gradient(circle at 18% 22%, var(--bg-mesh-1) 0%, transparent 48%),
+        radial-gradient(circle at 82% 28%, var(--bg-mesh-2) 0%, transparent 46%),
+        radial-gradient(circle at 52% 84%, var(--bg-mesh-3) 0%, transparent 52%);
+    filter: saturate(1.1);
+    animation: dllMeshDrift 22s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+@keyframes dllMeshDrift {
+    0% {
+        transform: scale(1) translate3d(0, 0, 0);
+    }
+    50% {
+        transform: scale(1.06) translate3d(-2%, 1.5%, 0);
+    }
+    100% {
+        transform: scale(1.03) translate3d(2%, -1.5%, 0);
+    }
+}
+
+/* ── 2. Geometry Dash Glowing Grid ─────────────────────────────────────── */
+[data-bg="gd-grid"] .dll-bg-grid {
+    opacity: 1;
+    visibility: visible;
+}
+
+.dll-bg-grid::before {
+    content: "";
+    position: absolute;
+    inset: -64px;
+    background-image:
+        linear-gradient(to right, var(--bg-grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid-line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    animation: dllGridScroll 18s linear infinite;
+    will-change: transform;
+}
+
+.dll-bg-grid::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 0%, var(--accent-soft) 0%, transparent 60%),
+        radial-gradient(circle at 50% 100%, var(--bg) 15%, transparent 82%);
+}
+
+@keyframes dllGridScroll {
+    from {
+        transform: translate3d(0, 0, 0);
+    }
+    to {
+        transform: translate3d(56px, 56px, 0);
+    }
+}
+
+/* ── 3 & 4. Canvas Backgrounds (Particles & Parallax Stars) ────────────── */
+[data-bg="particles"] .dll-bg-canvas,
+[data-bg="parallax-stars"] .dll-bg-canvas {
+    opacity: 1;
+    visibility: visible;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* ── 5. Video / Local Animated Media Background ────────────────────────── */
+[data-bg="video"] .dll-bg-video-wrap {
+    opacity: 1;
+    visibility: visible;
+}
+
+.dll-bg-video,
+.dll-bg-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: var(--bg-media-opacity, 0.38);
+    display: none;
+}
+
+.dll-bg-video.is-active,
+.dll-bg-image.is-active {
+    display: block;
+}
+
+.dll-bg-video-veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.28), var(--bg));
+    opacity: 0.55;
+}
+
+/* ── Respect Reduced Motion Preferences ────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+    [data-bg="gradient-mesh"] .dll-bg-mesh,
+    .dll-bg-grid::before {
+        animation: none !important;
+    }
+}

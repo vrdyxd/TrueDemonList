@@ -1,0 +1,329 @@
+/* ==========================================================================
+   True DemonList — Design Tokens & Theme Presets (CSS Custom Properties)
+   All colors across the app MUST reference these variables.
+   ========================================================================== */
+
+:root {
+    /* Typography & Layout Tokens */
+    --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --radius-pill: 9999px;
+
+    --glass-blur: 14px;
+    --header-height: 68px;
+    --container-max: 1240px;
+
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --transition-fast: 180ms var(--ease-smooth);
+    --transition-med: 280ms var(--ease-smooth);
+
+    /* Semantic Status Colors */
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #38bdf8;
+
+    /* Default Dark Theme Fallback Tokens */
+    --accent: var(--brand-accent, #6366f1);
+    --accent-hover: var(--brand-accent-hover, #818cf8);
+    --accent-secondary: var(--brand-accent-secondary, #22d3ee);
+    --accent-contrast: #ffffff;
+    --accent-soft: rgba(99, 102, 241, 0.16);
+    --accent-glow: rgba(99, 102, 241, 0.35);
+
+    --bg: #0b0f1a;
+    --bg-elevated: #111827;
+    --card-bg: #131b2e;
+    --card-bg-glass: rgba(19, 27, 46, 0.78);
+    --card-border: rgba(148, 163, 184, 0.16);
+    --card-hover-border: rgba(129, 140, 248, 0.5);
+
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-subtle: #64748b;
+
+    --header-bg: #0e1424;
+    --header-bg-glass: rgba(14, 20, 36, 0.82);
+    --header-border: rgba(148, 163, 184, 0.14);
+
+    --input-bg: rgba(15, 23, 42, 0.72);
+    --input-border: rgba(148, 163, 184, 0.22);
+
+    --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.22);
+    --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.34);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.48);
+
+    --bg-mesh-1: rgba(99, 102, 241, 0.28);
+    --bg-mesh-2: rgba(34, 211, 238, 0.18);
+    --bg-mesh-3: rgba(139, 92, 246, 0.20);
+    --bg-grid-line: rgba(99, 102, 241, 0.16);
+}
+
+/* ── Preset 1: Dark ────────────────────────────────────────────────────── */
+[data-theme="dark"] {
+    color-scheme: dark;
+    --accent: var(--brand-accent, #6366f1);
+    --accent-hover: var(--brand-accent-hover, #818cf8);
+    --accent-secondary: var(--brand-accent-secondary, #22d3ee);
+    --accent-contrast: #ffffff;
+
+    --bg: #0b0f1a;
+    --bg-elevated: #111827;
+    --card-bg: #131b2e;
+    --text: #f1f5f9;
+    --text-muted: #94a3b8;
+    --text-subtle: #64748b;
+    --header-bg: #0e1424;
+
+    --bg-mesh-1: rgba(99, 102, 241, 0.26);
+    --bg-mesh-2: rgba(34, 211, 238, 0.18);
+    --bg-mesh-3: rgba(139, 92, 246, 0.18);
+    --bg-grid-line: rgba(99, 102, 241, 0.16);
+}
+
+/* ── Preset 2: Light ───────────────────────────────────────────────────── */
+[data-theme="light"] {
+    color-scheme: light;
+    --accent: var(--brand-accent, #4f46e5);
+    --accent-hover: var(--brand-accent-hover, #4338ca);
+    --accent-secondary: var(--brand-accent-secondary, #0891b2);
+    --accent-contrast: #ffffff;
+    --accent-soft: rgba(79, 70, 229, 0.12);
+    --accent-glow: rgba(79, 70, 229, 0.24);
+
+    --bg: #f1f5f9;
+    --bg-elevated: #e2e8f0;
+    --card-bg: #ffffff;
+    --card-bg-glass: rgba(255, 255, 255, 0.82);
+    --card-border: rgba(15, 23, 42, 0.10);
+    --card-hover-border: rgba(79, 70, 229, 0.45);
+
+    --text: #0f172a;
+    --text-muted: #475569;
+    --text-subtle: #64748b;
+
+    --header-bg: #ffffff;
+    --header-bg-glass: rgba(255, 255, 255, 0.86);
+    --header-border: rgba(15, 23, 42, 0.08);
+
+    --input-bg: rgba(255, 255, 255, 0.92);
+    --input-border: rgba(15, 23, 42, 0.16);
+
+    --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0 12px 30px rgba(15, 23, 42, 0.10);
+    --shadow-lg: 0 24px 56px rgba(15, 23, 42, 0.14);
+
+    --bg-mesh-1: rgba(99, 102, 241, 0.16);
+    --bg-mesh-2: rgba(14, 165, 233, 0.14);
+    --bg-mesh-3: rgba(168, 85, 247, 0.12);
+    --bg-grid-line: rgba(79, 70, 229, 0.12);
+}
+
+/* ── Preset 3: Synthwave (Pink-Purple Neon) ────────────────────────────── */
+[data-theme="synthwave"] {
+    color-scheme: dark;
+    --accent: #ff2e97;
+    --accent-hover: #ff5cb0;
+    --accent-secondary: #a855f7;
+    --accent-contrast: #ffffff;
+    --accent-soft: rgba(255, 46, 151, 0.18);
+    --accent-glow: rgba(255, 46, 151, 0.45);
+
+    --bg: #120822;
+    --bg-elevated: #1b0d33;
+    --card-bg: #21103d;
+    --card-bg-glass: rgba(33, 16, 61, 0.78);
+    --card-border: rgba(255, 46, 151, 0.24);
+    --card-hover-border: rgba(255, 46, 151, 0.65);
+
+    --text: #fdf2f8;
+    --text-muted: #d8b4fe;
+    --text-subtle: #a78bfa;
+
+    --header-bg: #160a2b;
+    --header-bg-glass: rgba(22, 10, 43, 0.86);
+    --header-border: rgba(168, 85, 247, 0.28);
+
+    --input-bg: rgba(23, 10, 44, 0.8);
+    --input-border: rgba(192, 132, 252, 0.3);
+
+    --bg-mesh-1: rgba(255, 46, 151, 0.30);
+    --bg-mesh-2: rgba(168, 85, 247, 0.28);
+    --bg-mesh-3: rgba(56, 189, 248, 0.18);
+    --bg-grid-line: rgba(255, 46, 151, 0.22);
+}
+
+/* ── Preset 4: Cat (Soft Rosy Pastel) ──────────────────────────────────── */
+[data-theme="cat"] {
+    color-scheme: light;
+    --accent: #ec4899;
+    --accent-hover: #db2777;
+    --accent-secondary: #f472b6;
+    --accent-contrast: #ffffff;
+    --accent-soft: rgba(236, 72, 153, 0.14);
+    --accent-glow: rgba(236, 72, 153, 0.30);
+
+    --bg: #fdf2f8;
+    --bg-elevated: #fce7f3;
+    --card-bg: #fff7fb;
+    --card-bg-glass: rgba(255, 247, 251, 0.86);
+    --card-border: rgba(236, 72, 153, 0.18);
+    --card-hover-border: rgba(236, 72, 153, 0.55);
+
+    --text: #3b172c;
+    --text-muted: #833860;
+    --text-subtle: #a85b84;
+
+    --header-bg: #fff0f7;
+    --header-bg-glass: rgba(255, 240, 247, 0.88);
+    --header-border: rgba(236, 72, 153, 0.18);
+
+    --input-bg: rgba(255, 255, 255, 0.92);
+    --input-border: rgba(236, 72, 153, 0.26);
+
+    --shadow-sm: 0 4px 16px rgba(236, 72, 153, 0.08);
+    --shadow-md: 0 12px 32px rgba(236, 72, 153, 0.12);
+    --shadow-lg: 0 24px 56px rgba(236, 72, 153, 0.16);
+
+    --bg-mesh-1: rgba(244, 114, 182, 0.24);
+    --bg-mesh-2: rgba(251, 182, 206, 0.32);
+    --bg-mesh-3: rgba(192, 132, 252, 0.18);
+    --bg-grid-line: rgba(236, 72, 153, 0.15);
+}
+
+/* ── Preset 5: Winter (Frost Blue + Snow) ──────────────────────────────── */
+[data-theme="winter"] {
+    color-scheme: dark;
+    --accent: #38bdf8;
+    --accent-hover: #7dd3fc;
+    --accent-secondary: #bae6fd;
+    --accent-contrast: #082f49;
+    --accent-soft: rgba(56, 189, 248, 0.16);
+    --accent-glow: rgba(56, 189, 248, 0.36);
+
+    --bg: #071321;
+    --bg-elevated: #0c1d33;
+    --card-bg: #10243d;
+    --card-bg-glass: rgba(16, 36, 61, 0.8);
+    --card-border: rgba(186, 230, 253, 0.2);
+    --card-hover-border: rgba(125, 211, 252, 0.55);
+
+    --text: #f0f9ff;
+    --text-muted: #bae6fd;
+    --text-subtle: #7dd3fc;
+
+    --header-bg: #0a192c;
+    --header-bg-glass: rgba(10, 25, 44, 0.86);
+    --header-border: rgba(186, 230, 253, 0.16);
+
+    --input-bg: rgba(8, 22, 39, 0.78);
+    --input-border: rgba(125, 211, 252, 0.26);
+
+    --bg-mesh-1: rgba(56, 189, 248, 0.24);
+    --bg-mesh-2: rgba(186, 230, 253, 0.16);
+    --bg-mesh-3: rgba(14, 165, 233, 0.2);
+    --bg-grid-line: rgba(125, 211, 252, 0.16);
+}
+
+/* ── Preset 6: Halloween (Pumpkin Orange + Dark Violet) ────────────────── */
+[data-theme="halloween"] {
+    color-scheme: dark;
+    --accent: #f97316;
+    --accent-hover: #fb923c;
+    --accent-secondary: #a855f7;
+    --accent-contrast: #ffffff;
+    --accent-soft: rgba(249, 115, 22, 0.18);
+    --accent-glow: rgba(249, 115, 22, 0.4);
+
+    --bg: #120b18;
+    --bg-elevated: #1c1026;
+    --card-bg: #22132e;
+    --card-bg-glass: rgba(34, 19, 46, 0.82);
+    --card-border: rgba(249, 115, 22, 0.24);
+    --card-hover-border: rgba(251, 146, 60, 0.62);
+
+    --text: #fff7ed;
+    --text-muted: #fdba74;
+    --text-subtle: #c084fc;
+
+    --header-bg: #170d20;
+    --header-bg-glass: rgba(23, 13, 32, 0.88);
+    --header-border: rgba(249, 115, 22, 0.22);
+
+    --input-bg: rgba(20, 11, 28, 0.82);
+    --input-border: rgba(249, 115, 22, 0.3);
+
+    --bg-mesh-1: rgba(249, 115, 22, 0.26);
+    --bg-mesh-2: rgba(168, 85, 247, 0.24);
+    --bg-mesh-3: rgba(234, 88, 12, 0.18);
+    --bg-grid-line: rgba(249, 115, 22, 0.18);
+}
+
+/* ── Preset 7: Neon 2.2 (Cyber Emerald + Cyan) ─────────────────────────── */
+[data-theme="neon22"] {
+    color-scheme: dark;
+    --accent: #10b981;
+    --accent-hover: #34d399;
+    --accent-secondary: #06b6d4;
+    --accent-contrast: #022c22;
+    --accent-soft: rgba(16, 185, 129, 0.18);
+    --accent-glow: rgba(16, 185, 129, 0.42);
+
+    --bg: #041214;
+    --bg-elevated: #071e22;
+    --card-bg: #0a272c;
+    --card-bg-glass: rgba(10, 39, 44, 0.82);
+    --card-border: rgba(52, 211, 153, 0.22);
+    --card-hover-border: rgba(6, 182, 212, 0.6);
+
+    --text: #ecfdf5;
+    --text-muted: #a7f3d0;
+    --text-subtle: #6ee7b7;
+
+    --header-bg: #06181b;
+    --header-bg-glass: rgba(6, 24, 27, 0.88);
+    --header-border: rgba(52, 211, 153, 0.2);
+
+    --input-bg: rgba(4, 20, 24, 0.82);
+    --input-border: rgba(52, 211, 153, 0.28);
+
+    --bg-mesh-1: rgba(16, 185, 129, 0.28);
+    --bg-mesh-2: rgba(6, 182, 212, 0.24);
+    --bg-mesh-3: rgba(52, 211, 153, 0.16);
+    --bg-grid-line: rgba(16, 185, 129, 0.2);
+}
+
+/* ── Preset 8: Custom User Theme (Dynamic color-mix derivation) ────────── */
+[data-theme="custom"] {
+    --accent-hover: var(--accent);
+    --card-bg-glass: var(--card-bg);
+    --header-bg-glass: var(--header-bg);
+    --text-muted: var(--text);
+}
+
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+    :root {
+        --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);
+        --accent-glow: color-mix(in srgb, var(--accent) 36%, transparent);
+        --card-bg-glass: color-mix(in srgb, var(--card-bg) 82%, transparent);
+        --header-bg-glass: color-mix(in srgb, var(--header-bg) 86%, transparent);
+    }
+
+    [data-theme="custom"] {
+        --accent-hover: color-mix(in srgb, var(--accent) 84%, #ffffff);
+        --text-muted: color-mix(in srgb, var(--text) 72%, transparent);
+        --text-subtle: color-mix(in srgb, var(--text) 52%, transparent);
+        --card-border: color-mix(in srgb, var(--text) 14%, transparent);
+        --card-hover-border: color-mix(in srgb, var(--accent) 55%, transparent);
+        --header-border: color-mix(in srgb, var(--text) 12%, transparent);
+        --input-bg: color-mix(in srgb, var(--bg) 72%, var(--card-bg));
+        --input-border: color-mix(in srgb, var(--text) 20%, transparent);
+        --bg-mesh-1: color-mix(in srgb, var(--accent) 28%, transparent);
+        --bg-mesh-2: color-mix(in srgb, var(--accent) 16%, #38bdf8);
+        --bg-grid-line: color-mix(in srgb, var(--accent) 18%, transparent);
+    }
+}

@@ -1,0 +1,402 @@
+/* ==========================================================================
+   True DemonList — Mega-Navbar, Dropdowns, Modals & Mobile Drawer
+   ========================================================================== */
+
+.dll-header-inner {
+    max-width: var(--container-max);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.dll-brand {
+    flex-shrink: 0;
+}
+
+.dll-nav-mega {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 8px;
+}
+
+.dll-dropdown {
+    position: relative;
+}
+
+.dll-dropdown.is-open {
+    z-index: 80;
+}
+
+.dll-nav-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 13px;
+    border-radius: var(--radius-sm);
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.dll-nav-trigger .dll-caret {
+    font-size: 0.68em;
+    opacity: 0.75;
+    transition: transform var(--transition-fast);
+}
+
+.dll-dropdown.is-open > .dll-nav-trigger,
+.dll-nav-trigger:hover,
+.dll-nav-trigger.is-active,
+.dll-nav-trigger:focus-visible {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: var(--card-hover-border);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.dll-dropdown.is-open > .dll-nav-trigger .dll-caret {
+    transform: rotate(180deg);
+}
+
+/* Single source of truth: ONLY .is-open reveals the menu (prevents hover+click overlap/sticking) */
+.dll-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 228px;
+    padding: 8px;
+    border-radius: var(--radius-md);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(6px);
+    transition: opacity var(--transition-fast), transform var(--transition-fast), visibility var(--transition-fast);
+    z-index: 75;
+    display: grid;
+    gap: 2px;
+}
+
+/* Hover bridge between trigger and panel */
+.dll-dropdown-menu::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 0;
+    right: 0;
+    height: 12px;
+}
+
+.dll-dropdown-menu.is-right {
+    left: auto;
+    right: 0;
+}
+
+.dll-dropdown.is-open > .dll-dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.dll-dropdown-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: var(--radius-sm);
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.87rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.dll-dropdown-item:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+    transform: translateX(3px);
+}
+
+.dll-dropdown-item.is-muted {
+    color: var(--text-muted);
+    font-weight: 500;
+    cursor: default;
+}
+
+.dll-dropdown-item.is-muted:hover {
+    background: transparent;
+    color: var(--text-muted);
+    transform: none;
+}
+
+.dll-dropdown-divider {
+    height: 1px;
+    margin: 5px 6px;
+    background: var(--card-border);
+}
+
+/* Right utility icon cluster */
+.dll-header-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.dll-icon-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 38px;
+    padding: 0 11px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--card-border);
+    background: var(--card-bg-glass);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.dll-icon-btn.dll-icon-only {
+    width: 38px;
+    padding: 0;
+}
+
+.dll-icon-btn:hover,
+.dll-dropdown.is-open > .dll-icon-btn {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.dll-notif-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 4px;
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-size: 0.68rem;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dll-notif-panel {
+    min-width: 280px;
+    padding: 12px;
+}
+
+.dll-notif-empty {
+    padding: 14px 8px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* Info Modals (Staff & Contact Us) */
+.dll-info-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    background: rgba(5, 8, 18, 0.72);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.dll-info-modal.is-open {
+    display: flex;
+}
+
+.dll-info-modal-box {
+    width: min(480px, 100%);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 22px;
+    display: grid;
+    gap: 16px;
+}
+
+.dll-info-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.dll-info-modal-head h3 {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.15rem;
+}
+
+.dll-staff-creator-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px;
+    border-radius: var(--radius-md);
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+}
+
+.dll-staff-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.dll-contact-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.dll-contact-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--card-border);
+    background: var(--input-bg);
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color var(--transition-fast), transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.dll-contact-card:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    transform: translateY(-2px);
+}
+
+.dll-contact-card strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.92rem;
+}
+
+.dll-contact-card span {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    word-break: break-all;
+}
+
+/* Mobile Hamburger & Drawer */
+.dll-mobile-toggle {
+    display: none;
+}
+
+.dll-mobile-nav {
+    display: none;
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 55;
+    background: var(--bg);
+    overflow-y: auto;
+    padding: 18px 20px 36px;
+}
+
+.dll-mobile-nav.is-open {
+    display: block;
+}
+
+.dll-mobile-group {
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.dll-mobile-group h4 {
+    margin: 0 0 8px;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+
+.dll-mobile-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.dll-mobile-link {
+    display: flex;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: var(--radius-sm);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text);
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+@media (max-width: 1040px) {
+    .dll-nav-mega {
+        display: none;
+    }
+    .dll-mobile-toggle {
+        display: inline-flex;
+    }
+    .dll-icon-btn .dll-btn-label {
+        display: none;
+    }
+}
+
+@media (max-width: 520px) {
+    .dll-contact-links {
+        grid-template-columns: 1fr;
+    }
+}

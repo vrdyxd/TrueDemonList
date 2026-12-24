@@ -1,0 +1,964 @@
+/* ==========================================================================
+   True DemonList — Level Detail Page (/demons/:rank), Roulette & Guidelines
+   ========================================================================== */
+
+.dll-level-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+    margin-bottom: 20px;
+    border-radius: var(--radius-lg);
+    background: var(--card-bg-glass);
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-md);
+}
+
+.dll-level-hero .dll-level-banner .dll-banner-still {
+    opacity: 0.42;
+}
+
+.dll-level-hero.has-animated-banner:hover .dll-banner-still,
+.dll-level-hero.is-banner-playing .dll-banner-still {
+    opacity: 0;
+}
+
+.dll-level-hero.has-animated-banner:hover .dll-banner-animated,
+.dll-level-hero.is-banner-playing .dll-banner-animated {
+    opacity: 0.68;
+    transform: scale(1.03);
+}
+
+.dll-level-hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    gap: 24px;
+    align-items: center;
+}
+
+@media (max-width: 900px) {
+    .dll-level-hero-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dll-rank-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.dll-level-hero h1 {
+    margin: 0 0 10px;
+    font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+
+.dll-creators-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-bottom: 10px;
+    font-size: 0.96rem;
+    color: var(--text-muted);
+}
+
+.dll-creator-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text);
+    font-weight: 600;
+    font-size: 0.86rem;
+}
+
+.dll-creator-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* Lazy-loaded YouTube verification video facade */
+.dll-video-facade {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: #000000;
+    border: 1px solid var(--card-border);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+}
+
+.dll-video-facade img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.86;
+    transition: transform 420ms var(--ease-smooth), opacity var(--transition-fast);
+}
+
+.dll-video-facade:hover img {
+    transform: scale(1.04);
+    opacity: 1;
+}
+
+.dll-video-play-btn {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 30px var(--accent-glow);
+    cursor: pointer;
+    transition: transform var(--transition-fast);
+}
+
+.dll-video-facade:hover .dll-video-play-btn {
+    transform: translate(-50%, -50%) scale(1.1);
+}
+
+.dll-video-facade iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ── 8-Tile Level Info Strip ───────────────────────────────────────────── */
+.dll-info-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 900px) {
+    .dll-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.dll-info-tile {
+    padding: 15px 16px;
+    border-radius: var(--radius-md);
+    background: var(--card-bg-glass);
+    backdrop-filter: blur(var(--glass-blur));
+    border: 1px solid var(--card-border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dll-info-tile dt {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+}
+
+.dll-info-tile dd {
+    margin: 0;
+    font-size: 1.06rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+/* ── Two-Column Section Layout (History + Community Rating) ────────────── */
+.dll-detail-columns {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 960px) {
+    .dll-detail-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dll-history-chart {
+    width: 100%;
+    height: 185px;
+    margin: 12px 0 14px;
+    border-radius: var(--radius-md);
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    padding: 8px;
+}
+
+/* ── Community Rating Bars & Sliders ───────────────────────────────────── */
+.dll-rating-bars {
+    display: grid;
+    gap: 12px;
+    margin: 14px 0;
+}
+
+.dll-rating-row {
+    display: grid;
+    gap: 5px;
+}
+
+.dll-rating-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.dll-progress-track {
+    height: 10px;
+    border-radius: var(--radius-pill);
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    overflow: hidden;
+}
+
+.dll-progress-fill {
+    height: 100%;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+    transition: width 360ms var(--ease-smooth);
+}
+
+.dll-rate-form {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--card-border);
+    display: grid;
+    gap: 10px;
+}
+
+.dll-rate-slider-row {
+    display: grid;
+    grid-template-columns: 105px 1fr 34px;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.dll-rate-slider-row input[type="range"] {
+    accent-color: var(--accent);
+}
+
+/* ── Similar Levels Grid ───────────────────────────────────────────────── */
+.dll-similar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 14px;
+}
+
+@media (max-width: 820px) {
+    .dll-similar-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .dll-similar-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dll-similar-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--card-border);
+    background: var(--input-bg);
+    color: var(--text);
+    transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.dll-similar-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+.dll-similar-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* ── Data Tables (Records, Position History, Guidelines, Time Machine) ─── */
+.dll-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 12px;
+}
+
+.dll-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.dll-table th,
+.dll-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--card-border);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.dll-table th {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+}
+
+.dll-table tbody tr:hover {
+    background: var(--accent-soft);
+}
+
+.dll-clan-tag {
+    display: inline-block;
+    padding: 1px 6px;
+    margin-right: 5px;
+    border-radius: 5px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.76rem;
+    font-weight: 800;
+}
+
+/* ==========================================================================
+   Guidelines Documentation Page (/guidelines)
+   ========================================================================== */
+.dll-guide-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.dll-guide-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dll-guide-layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.dll-guide-sidebar {
+    position: sticky;
+    top: calc(var(--header-height) + 18px);
+    max-height: calc(100vh - var(--header-height) - 36px);
+    overflow-y: auto;
+    padding: 18px;
+}
+
+.dll-guide-sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--card-border);
+}
+
+.dll-guide-sidebar-head h2 {
+    margin: 0;
+    font-size: 0.98rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dll-guide-toc-toggle {
+    display: none;
+}
+
+.dll-guide-nav {
+    display: grid;
+    gap: 4px;
+}
+
+.dll-guide-nav-group {
+    display: grid;
+    gap: 2px;
+}
+
+.dll-guide-nav-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 11px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.87rem;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.dll-guide-nav-btn:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.dll-guide-nav-btn.is-active {
+    background: var(--accent-soft);
+    border-color: var(--card-hover-border);
+    color: var(--accent);
+}
+
+.dll-guide-nav-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.dll-guide-nav-caret {
+    flex-shrink: 0;
+    color: var(--text-muted);
+    transition: transform var(--transition-fast);
+}
+
+.dll-guide-nav-group.is-open .dll-guide-nav-caret {
+    transform: rotate(180deg);
+}
+
+.dll-guide-subnav {
+    display: none;
+    padding: 2px 0 6px 14px;
+    margin-left: 11px;
+    border-left: 1px solid var(--card-border);
+    gap: 2px;
+}
+
+.dll-guide-nav-group.is-open .dll-guide-subnav {
+    display: grid;
+}
+
+.dll-guide-sublink {
+    display: block;
+    padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    font-size: 0.81rem;
+    font-weight: 500;
+    line-height: 1.35;
+    transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.dll-guide-sublink:hover,
+.dll-guide-sublink.is-active {
+    background: var(--accent-soft);
+    color: var(--accent);
+}
+
+.dll-guide-sidebar-foot {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--card-border);
+    display: grid;
+    gap: 8px;
+}
+
+.dll-guide-content {
+    display: grid;
+    gap: 22px;
+    min-width: 0;
+}
+
+.dll-guide-section {
+    scroll-margin-top: calc(var(--header-height) + 20px);
+    padding: 28px;
+}
+
+.dll-guide-section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    font-size: 1.48rem;
+    letter-spacing: -0.015em;
+    line-height: 1.25;
+}
+
+.dll-guide-section-head .dll-svg {
+    color: var(--accent);
+}
+
+.dll-guide-subsection {
+    scroll-margin-top: calc(var(--header-height) + 20px);
+    margin-top: 26px;
+    padding-top: 22px;
+    border-top: 1px solid var(--card-border);
+}
+
+.dll-guide-subsection h3 {
+    margin: 0 0 12px;
+    font-size: 1.18rem;
+    line-height: 1.3;
+    color: var(--text);
+}
+
+.dll-guide-subsection h4 {
+    margin: 20px 0 10px;
+    font-size: 1rem;
+    line-height: 1.35;
+    color: var(--accent);
+}
+
+.dll-guide-subsection h5 {
+    margin: 16px 0 8px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+}
+
+.dll-guide-prose {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text);
+}
+
+.dll-guide-prose p {
+    margin: 0 0 12px;
+}
+
+.dll-guide-prose p:last-child {
+    margin-bottom: 0;
+}
+
+.dll-guide-prose a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.dll-guide-prose ul,
+.dll-guide-prose ol {
+    margin: 8px 0 14px;
+    padding-left: 22px;
+    display: grid;
+    gap: 8px;
+}
+
+.dll-guide-prose li > ul,
+.dll-guide-prose li > ol {
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+
+.dll-guide-prose li {
+    line-height: 1.65;
+}
+
+.dll-guide-note {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+}
+
+.dll-guide-or {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 8px 0;
+    padding: 3px 12px;
+    border-radius: var(--radius-pill);
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.dll-guide-callout {
+    margin: 16px 0;
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    border-left: 3px solid var(--accent);
+}
+
+.dll-guide-callout.is-warning {
+    border-left-color: var(--warning);
+}
+
+.dll-guide-callout-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 10px;
+    font-size: 0.94rem;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.dll-guide-callout-title .dll-svg {
+    color: var(--accent);
+}
+
+.dll-guide-callout.is-warning .dll-guide-callout-title .dll-svg {
+    color: var(--warning);
+}
+
+/* Numbered calculation stages (Level Placement) */
+.dll-guide-stages {
+    display: grid;
+    gap: 14px;
+    margin: 16px 0;
+}
+
+.dll-guide-stage {
+    padding: 18px;
+    border-radius: var(--radius-md);
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+}
+
+.dll-guide-stage-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.dll-guide-stage-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 32px;
+    padding: 0 8px;
+    border-radius: var(--radius-sm);
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-size: 0.86rem;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.dll-guide-stage-title {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: var(--text);
+}
+
+/* Coefficient list groups inside Stage 3 */
+.dll-guide-coeff-box {
+    margin: 12px 0;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
+    background: var(--card-bg-glass);
+    border: 1px solid var(--card-border);
+}
+
+.dll-guide-coeff-box h5:first-child {
+    margin-top: 0;
+}
+
+/* Profile personalization & tier grids */
+.dll-guide-tier-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+}
+
+.dll-guide-tier-card {
+    padding: 14px 16px;
+    border-radius: var(--radius-md);
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dll-guide-tier-range {
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--accent);
+}
+
+.dll-guide-tier-name {
+    font-size: 0.96rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* Staff roles grid */
+.dll-guide-roles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 14px 0 16px;
+}
+
+.dll-guide-role-card {
+    padding: 16px 18px;
+    border-radius: var(--radius-md);
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+}
+
+.dll-guide-role-card > p:first-child {
+    margin-bottom: 8px;
+    font-size: 0.96rem;
+}
+
+.dll-guide-primary-duty {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Pure CSS Mathematical Formulas */
+.dll-math-block {
+    margin: 14px 0;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    background: var(--card-bg-glass);
+    border: 1px solid var(--card-border);
+    overflow-x: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+.dll-math-expr {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.dll-math-system {
+    display: inline-flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.dll-math-lhs {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.dll-math-brace {
+    display: inline-flex;
+    align-items: center;
+    width: 14px;
+    flex-shrink: 0;
+    color: var(--accent);
+}
+
+.dll-math-brace svg {
+    width: 100%;
+    height: 100%;
+    min-height: 44px;
+}
+
+.dll-math-cases {
+    display: grid;
+    gap: 6px;
+    align-content: center;
+    text-align: left;
+}
+
+.dll-math-frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 3px;
+    font-size: 0.92em;
+}
+
+.dll-math-num {
+    display: block;
+    padding: 0 5px 2px;
+    border-bottom: 1.5px solid currentColor;
+    line-height: 1.25;
+}
+
+.dll-math-den {
+    display: block;
+    padding: 2px 5px 0;
+    line-height: 1.25;
+}
+
+.dll-math-ceil {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 7px;
+    margin: 0 2px;
+}
+
+.dll-math-ceil::before,
+.dll-math-ceil::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 5px;
+    border-top: 1.8px solid currentColor;
+}
+
+.dll-math-ceil::before {
+    left: 0;
+    border-left: 1.8px solid currentColor;
+}
+
+.dll-math-ceil::after {
+    right: 0;
+    border-right: 1.8px solid currentColor;
+}
+
+.dll-math-op {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    margin: 0 2px;
+}
+
+.dll-math-op-sym {
+    font-size: 1.35em;
+    line-height: 1;
+}
+
+.dll-math-op-sub {
+    font-size: 0.72em;
+    margin-top: 2px;
+}
+
+.dll-math-bar {
+    display: inline-block;
+    border-top: 1.4px solid currentColor;
+    line-height: 1.05;
+    padding-top: 1px;
+}
+
+/* Compact reference scoring tables */
+.dll-guide-table th,
+.dll-guide-table td {
+    text-align: center;
+    padding: 7px 10px;
+    font-size: 0.85rem;
+}
+
+.dll-guide-table td strong {
+    color: var(--accent);
+}
+
+.dll-guide-table-compact th,
+.dll-guide-table-compact td {
+    padding: 5px 7px;
+    font-size: 0.8rem;
+}
+
+.dll-guide-top-btn {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 60;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity var(--transition-fast), transform var(--transition-fast);
+}
+
+.dll-guide-top-btn.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+@media (max-width: 960px) {
+    .dll-guide-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .dll-guide-sidebar {
+        position: static;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .dll-guide-toc-toggle {
+        display: inline-flex;
+    }
+
+    .dll-guide-sidebar:not(.is-mobile-open) .dll-guide-nav,
+    .dll-guide-sidebar:not(.is-mobile-open) .dll-guide-sidebar-foot {
+        display: none;
+    }
+
+    .dll-guide-tier-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dll-guide-roles {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .dll-guide-section {
+        padding: 20px 18px;
+    }
+
+    .dll-guide-tier-grid {
+        grid-template-columns: 1fr;
+    }
+}
